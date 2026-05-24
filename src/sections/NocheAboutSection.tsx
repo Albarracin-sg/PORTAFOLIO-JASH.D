@@ -71,7 +71,7 @@ export default function NocheAboutSection() {
         <div className="mt-10 flex items-center gap-3">
           <div className="w-6 h-[1px] bg-[#d93737]" />
           <span className="font-mono text-jash-cream/30 text-[0.6rem] uppercase tracking-[0.2em]">
-            DÍA + JASH.D
+            DÍANA + JASH.D
           </span>
           <div className="w-6 h-[1px] bg-[#d93737]" />
         </div>
