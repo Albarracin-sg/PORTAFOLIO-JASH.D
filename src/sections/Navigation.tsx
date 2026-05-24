@@ -2,10 +2,14 @@ import { useRef, useState } from 'react';
 import { useMode } from '../context/ModeContext';
 import ModeToggle from '../components/ModeToggle';
 
-const navItems = [
+const sharedItems = [
   { label: 'Filosofía', id: 'filosofia' },
   { label: 'Obra', id: 'obra' },
   { label: 'Contacto', id: 'contacto' },
+];
+
+const nocheOnlyItems = [
+  { label: 'Alter Ego', id: 'alter-ego' },
 ];
 
 export default function Navigation() {
@@ -20,6 +24,7 @@ export default function Navigation() {
   };
 
   const isNoche = mode === 'noche';
+  const items = isNoche ? [...sharedItems, ...nocheOnlyItems] : sharedItems;
 
   return (
     <>
@@ -43,7 +48,7 @@ export default function Navigation() {
 
           {/* Desktop links + ModeToggle */}
           <div className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => (
+            {items.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
@@ -73,7 +78,7 @@ export default function Navigation() {
       {/* Mobile menu overlay */}
       {mobileOpen && (
         <div className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 md:hidden ${isNoche ? 'bg-black' : 'bg-white'}`}>
-          {navItems.map((item) => (
+          {items.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}

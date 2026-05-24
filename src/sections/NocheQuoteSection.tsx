@@ -23,7 +23,7 @@ export default function NocheQuoteSection() {
   if (mode !== 'noche') return null;
 
   return (
-    <section ref={sectionRef} className="relative w-full min-h-[60vh] flex flex-col md:flex-row">
+    <section ref={sectionRef} id="filosofia" className="relative w-full min-h-[60vh] flex flex-col md:flex-row">
       {/* Left: Video */}
       <div ref={leftRef} className="w-full md:w-1/2 min-h-[40vh] md:min-h-[60vh] relative opacity-0">
         <video

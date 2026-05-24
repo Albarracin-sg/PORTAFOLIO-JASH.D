@@ -7,15 +7,16 @@ import { useSmoothScroll } from './hooks/useSmoothScroll';
 import Navigation from './sections/Navigation';
 import FloatingToggle from './components/FloatingToggle';
 import NocheHeroSection from './sections/NocheHeroSection';
+import NocheAboutSection from './sections/NocheAboutSection';
 import NocheQuoteSection from './sections/NocheQuoteSection';
 import NocheCarruselSection from './sections/NocheCarruselSection';
+import NocheFragmentosSection from './sections/NocheFragmentosSection';
 import NocheManifestoSection from './sections/NocheManifestoSection';
 import DiaHeroSection from './sections/DiaHeroSection';
 import DiaAboutSection from './sections/DiaAboutSection';
 import DiaCarruselSection from './sections/DiaCarruselSection';
 import DiaPoetrySection from './sections/DiaPoetrySection';
 import DiaFilosofiaSection from './sections/DiaFilosofiaSection';
-import NocheExperimentalSection from './sections/NocheExperimentalSection';
 import FooterSection from './sections/FooterSection';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -81,9 +82,10 @@ export default function App() {
       ) : (
         <>
           <NocheHeroSection />
+          <NocheAboutSection />
           <NocheQuoteSection />
           <NocheCarruselSection />
-          <NocheExperimentalSection />
+          <NocheFragmentosSection />
           <NocheManifestoSection />
         </>
       )}
