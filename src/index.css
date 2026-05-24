@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TAN Pearl font - self-hosted fallback to similar decorative serif */
+@font-face {
+  font-family: 'TAN Pearl';
+  src: url('https://fonts.cdnfonts.com/s/91738/TAN-Pearl.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  /* ── NOCHE mode (default, dark) ── */
+  :root,
+  [data-mode='noche'] {
+    --background: 0 0% 0%;
+    --foreground: 40 20% 94%;
+    --card: 0 0% 0%;
+    --card-foreground: 40 20% 94%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 40 20% 94%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 140 6% 24%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 140 6% 24%;
+    --muted-foreground: 40 10% 55%;
+    --accent: 43 78% 53%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 20% 94%;
+    --border: 40 10% 20%;
+    --input: 140 6% 17%;
+    --ring: 280 93% 49%;
+    --radius: 0.5rem;
+
+    --jash-bg: #000000;
+    --jash-text: #F0EDE6;
+    --jash-muted: #a09a8c;
+    --jash-section-bg: rgba(57, 67, 62, 0.9);
+    --jash-form-bg: #2A302C;
+    --jash-gradient-start: #000000;
+    --jash-gradient-mid: #070C8D;
+    --jash-gradient-end: #E6AE2A;
+  }
+
+  /* ── DÍA mode (light) ── */
+  [data-mode='dia'] {
+    --background: 40 20% 97%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 40 20% 97%;
+    --secondary: 40 10% 90%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 40 10% 90%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 160 20% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 10% 82%;
+    --input: 40 10% 90%;
+    --ring: 160 30% 45%;
+    --radius: 0.5rem;
+
+    --jash-bg: #f5f3ef;
+    --jash-text: #1a1a1a;
+    --jash-muted: #8a867a;
+    --jash-section-bg: #ffffff;
+    --jash-form-bg: #f0eeea;
+    --jash-gradient-start: #f5f3ef;
+    --jash-gradient-mid: #e8e4dd;
+    --jash-gradient-end: #d4cfc5;
+  }
+
+  body {
+    background-color: var(--jash-bg);
+    color: var(--jash-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  /* NOCHE noise texture overlay */
+  [data-mode='noche'] body::after,
+  body:not([data-mode='dia'])::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* DÍA clean — no noise overlay */
+  [data-mode='dia'] body::after {
+    display: none;
+  }
+
+  /* DÍA scrollbar styling */
+  [data-mode='dia'] ::-webkit-scrollbar-thumb {
+    background: #c4c0b6;
+    border-radius: 4px;
+  }
+
+  [data-mode='dia'] ::-webkit-scrollbar-track {
+    background: #f0eeea;
+  }
+}
+
+/* TAN Pearl utility class */
+.font-display {
+  font-family: 'TAN Pearl', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+}
+
+/* Smooth scrolling via Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
