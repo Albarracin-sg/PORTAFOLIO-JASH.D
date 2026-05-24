@@ -29,6 +29,7 @@ export default function DiaHeroSection() {
         muted
         loop
         playsInline
+        preload="auto"
         className="absolute inset-0 w-full h-full object-cover md:object-[50%_50%] object-[50%_30%]"
         aria-hidden="true"
         poster="/images/dia/IMG_20190626_191001.jpg"

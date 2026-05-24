@@ -2,7 +2,6 @@ export const nocheVideos: string[] = [
   '/videos/noche/C0010.MP4',
   '/videos/noche/C0021.MP4',
   '/videos/noche/C0023.MP4',
-  '/videos/noche/C0029.MP4',
   '/videos/noche/Fragmentado (2017) Batalla contra la Bestia [Español Latino].mp4',
   '/videos/noche/IMG_3283-1.MOV',
   '/videos/noche/preview.mp4',

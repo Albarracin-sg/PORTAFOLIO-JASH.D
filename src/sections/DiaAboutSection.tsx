@@ -1,14 +1,18 @@
-import { useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { X } from 'lucide-react';
 import { useMode } from '../context/ModeContext';
 import { diaBio } from '../content/dia';
+
+const aboutPhotoDesc = 'La luz son mis ojos, mis ojos oscuros, pero... ¿por qué me hacen ir hasta esa luz?';
 
 export default function DiaAboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLDivElement>(null);
   const { mode } = useMode();
+  const [showModal, setShowModal] = useState(false);
 
   useGSAP(() => {
     const tl = gsap.timeline({
@@ -77,14 +81,24 @@ export default function DiaAboutSection() {
           {/* Image: 2/5 */}
           <div ref={imgRef} className="md:col-span-2 opacity-0">
             <div className="relative">
-              <div
-                className="aspect-[3/4] w-full bg-cover bg-center rounded-sm shadow-xl"
-                style={{
-                  backgroundImage: `url("/images/dia/IMG_20190626_191001.jpg")`,
-                }}
-                role="img"
-                aria-label="Diana Paola Agudelo"
-              />
+              <button
+                onClick={() => setShowModal(true)}
+                className="block w-full text-left cursor-pointer group"
+              >
+                <div
+                  className="aspect-[3/4] w-full bg-cover bg-center rounded-sm shadow-xl transition-all duration-300 group-hover:opacity-90"
+                  style={{
+                    backgroundImage: `url("/images/dia/IMG_20190626_191001.jpg")`,
+                  }}
+                  role="img"
+                  aria-label="Diana Paola Agudelo"
+                />
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/30 to-transparent rounded-sm flex items-end justify-center p-4">
+                  <span className="text-white/70 text-[0.55rem] uppercase tracking-[0.15em]">
+                    Click para ver más
+                  </span>
+                </div>
+              </button>
               {/* Decorative corner */}
               <div className="absolute -bottom-3 -right-3 w-full h-full border border-dia-text/10 rounded-sm pointer-events-none" />
             </div>
@@ -93,6 +107,50 @@ export default function DiaAboutSection() {
           </div>
         </div>
       </div>
+
+      {/* Photo modal */}
+      {showModal && (
+        <AboutPhotoModal onClose={() => setShowModal(false)} />
+      )}
     </section>
+  );
+}
+
+function AboutPhotoModal({ onClose }: { onClose: () => void }) {
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    gsap.fromTo(overlayRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    gsap.fromTo(cardRef.current, { opacity: 0, y: 30, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, delay: 0.1, ease: 'power3.out' });
+    const handleKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [onClose]);
+
+  return (
+    <div
+      ref={overlayRef}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      onClick={(e) => { if (e.target === overlayRef.current) onClose(); }}
+    >
+      <div ref={cardRef} className="relative max-w-lg w-full bg-dia-bg border border-dia-border rounded-sm overflow-hidden opacity-0">
+        <div
+          className="w-full aspect-[4/3] bg-cover bg-center"
+          style={{ backgroundImage: `url("/images/dia/IMG_20190626_191001.jpg")` }}
+        />
+        <div className="p-6 md:p-8">
+          <p className="text-dia-text/80 leading-relaxed text-sm md:text-base font-light italic">
+            &ldquo;{aboutPhotoDesc}&rdquo;
+          </p>
+        </div>
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white/70 hover:text-white hover:bg-black/60"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
   );
 }

@@ -1,14 +1,15 @@
 import { useEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Moon, Sun } from 'lucide-react';
 import { useMode } from '../context/ModeContext';
 
 export default function FloatingToggle() {
   const [show, setShow] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const upRef = useRef<HTMLButtonElement>(null);
+  const modeRef = useRef<HTMLButtonElement>(null);
   const { mode, toggleMode } = useMode();
   const isDia = mode === 'dia';
 
@@ -20,21 +21,16 @@ export default function FloatingToggle() {
 
   useGSAP(() => {
     if (!btnRef.current) return;
-    gsap.to(btnRef.current, {
-      scale: show ? 1 : 0,
-      opacity: show ? 1 : 0,
-      duration: 0.4,
-      ease: 'back.out(2)',
-    });
+    gsap.to(btnRef.current, { scale: show ? 1 : 0, opacity: show ? 1 : 0, duration: 0.4, ease: 'back.out(2)' });
   }, [show]);
 
+  // Animate options spreading out
   useGSAP(() => {
-    if (!menuRef.current) return;
+    const targets = [upRef.current, modeRef.current].filter(Boolean);
     if (menuOpen) {
-      gsap.fromTo(menuRef.current,
-        { opacity: 0, y: 10, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'power2.out' }
-      );
+      gsap.fromTo(targets, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.05, ease: 'back.out(2)' });
+    } else {
+      gsap.to(targets, { opacity: 0, scale: 0, duration: 0.2 });
     }
   }, [menuOpen]);
 
@@ -50,7 +46,7 @@ export default function FloatingToggle() {
 
   const handleFabClick = () => setMenuOpen(!menuOpen);
 
-  // Close menu on outside click
+  // Close on outside click
   useEffect(() => {
     if (!menuOpen) return;
     const close = (e: MouseEvent) => {
@@ -62,48 +58,47 @@ export default function FloatingToggle() {
   }, [menuOpen]);
 
   const accentColor = isDia ? 'bg-dia-text text-dia-bg' : 'bg-jash-cream text-black';
-  const hoverColor = isDia ? 'hover:bg-dia-accent hover:text-white' : 'hover:bg-jash-gold hover:text-black';
+  const ringColor = isDia ? 'border-dia-text/20' : 'border-white/20';
 
   return (
-    <div className="fab-group fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-      {/* Menu options */}
-      {menuOpen && (
-        <div ref={menuRef} className="flex flex-col items-stretch gap-2">
-          <button
-            onClick={scrollToTop}
-            className={`flex items-center gap-3 px-4 py-3 rounded-lg text-[0.7rem] uppercase tracking-[0.15em] font-medium backdrop-blur-xl transition-all duration-300 ${accentColor} ${hoverColor} shadow-xl`}
-          >
-            <ArrowUp className="w-3.5 h-3.5" />
-            Subir
-          </button>
-          <button
-            onClick={handleModeToggle}
-            className={`flex items-center gap-3 px-4 py-3 rounded-lg text-[0.7rem] uppercase tracking-[0.15em] font-medium backdrop-blur-xl transition-all duration-300 ${accentColor} ${hoverColor} shadow-xl`}
-          >
-            <span className="w-3.5 h-3.5 rounded-full border border-current flex items-center justify-center text-[0.4rem]">↻</span>
-            {isDia ? 'JASH.D' : 'DÍA'}
-          </button>
-        </div>
-      )}
+    <div className="fab-group fixed bottom-6 right-6 z-50">
+      {/* Options container — positioned around the center */}
+      <div className="relative w-12 h-12">
+        {/* Arrow up — arc upper */}
+        <button
+          ref={upRef}
+          onClick={scrollToTop}
+          aria-label="Subir"
+          style={{ opacity: 0, scale: 0 }}
+          className={`absolute -left-14 -top-8 w-10 h-10 rounded-full shadow-lg flex items-center justify-center transition-colors duration-300 border ${ringColor} ${accentColor}`}
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
 
-      {/* FAB button */}
-      <button
-        ref={btnRef}
-        onClick={handleFabClick}
-        aria-label="Menu flotante"
-        className={`w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transition-colors duration-300 ${accentColor}`}
-        style={{
-          transform: 'scale(0)',
-          opacity: 0,
-          boxShadow: isDia
-            ? '0 4px 20px rgba(0,0,0,0.15)'
-            : '0 4px 20px rgba(240,237,230,0.15)',
-        }}
-      >
-        <span className={`text-sm font-medium ${menuOpen ? 'rotate-45' : ''} transition-transform duration-300`}>
-          +
-        </span>
-      </button>
+        {/* Mode toggle — arc lower-left */}
+        <button
+          ref={modeRef}
+          onClick={handleModeToggle}
+          aria-label={isDia ? 'Cambiar a JASH.D' : 'Cambiar a Diana Paola'}
+          style={{ opacity: 0, scale: 0 }}
+          className={`absolute -left-20 top-1 w-10 h-10 rounded-full shadow-lg flex items-center justify-center transition-colors duration-300 border ${ringColor} ${accentColor}`}
+        >
+          {isDia ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+        </button>
+
+        {/* Main button */}
+        <button
+          ref={btnRef}
+          onClick={handleFabClick}
+          aria-label="Menú"
+          style={{ transform: 'scale(0)', opacity: 0 }}
+          className={`absolute inset-0 w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transition-colors duration-300 z-10 ${accentColor}`}
+        >
+          <span className={`text-lg font-light ${menuOpen ? 'rotate-45' : ''} transition-transform duration-300`}>
+            +
+          </span>
+        </button>
+      </div>
     </div>
   );
 }

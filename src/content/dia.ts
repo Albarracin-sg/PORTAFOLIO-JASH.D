@@ -1,15 +1,23 @@
-export const diaPhotos: string[] = [
-  '/images/dia/IMG-20200511-WA0152.jpg',
-  '/images/dia/WhatsApp Image 2023-11-04 at 7.43.42 AM.jpeg',
-  '/images/dia/WhatsApp Image 2023-11-17 at 10.52.51 PM.jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.15 AM-1.jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.15 AM.jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM (1)-1.jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM (1).jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM (2).jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM (3).jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM.jpeg',
-  '/images/dia/WhatsApp Image 2024-08-20 at 12.21.19 AM.jpeg',
+export interface DiaPhoto {
+  src: string;
+  description?: string;
+}
+
+export const diaPhotos: DiaPhoto[] = [
+  { src: '/images/dia/IMG-20200511-WA0152.jpg',
+    description: 'El espejo es mi reflejo, pero la que veo... No soy yo' },
+  { src: '/images/dia/WhatsApp Image 2023-11-04 at 7.43.42 AM.jpeg',
+    description: 'Tres cuerpos en un espacio, pero estos tres cuerpos se sienten foráneos...' },
+  { src: '/images/dia/WhatsApp Image 2023-11-17 at 10.52.51 PM.jpeg',
+    description: 'Quietud y que el mundo haga conmigo lo que le plazca.' },
+  { src: '/images/dia/WhatsApp Image 2024-08-20 at 12.21.15 AM.jpeg',
+    description: 'Cuerpos unidos, cuerpos siendo uno solo, cuerpos que hablan, sienten, se agotan y avanzan. Cuerpos que existen y se sienten muertos; cuerpos que quieren vivir aunque el mundo esté siendo pesado' },
+  { src: '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM (1).jpeg' },
+  { src: '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM (2).jpeg' },
+  { src: '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM (3).jpeg' },
+  { src: '/images/dia/WhatsApp Image 2024-08-20 at 12.21.18 AM.jpeg',
+    description: 'JASH. Primer encuentro con mi alter ego, primera vez siendo ese alter, mi sombra... Soy la sombra acompañada de música, ojos cerrados y el mundo a oscuras.' },
+  { src: '/images/dia/WhatsApp Image 2024-08-20 at 12.21.19 AM.jpeg' },
 ];
 
 export const diaBio = {

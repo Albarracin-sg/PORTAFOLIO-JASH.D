@@ -11,12 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
 
-# Large media assets (handled separately)
-public/videos/*
-!public/videos/.gitkeep
-public/images/dia/*
-!public/images/dia/.gitkeep
+# Raw camera source (not used by frontend)
+docs/extracted/
 
 # Editor directories and files
 .vscode/*
