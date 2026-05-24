@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+# 🌗 Portafolio Dual: Diana Paola Agudelo / JASH.D
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> "Otorgándole orden al caos y voz al silencio."
 
-Currently, two official plugins are available:
+Este proyecto no es un simple portafolio; es una experiencia inmersiva que explora la dualidad entre la identidad profesional y el alter ego artístico. A través de un sistema de **Modo Dual**, el usuario navega entre dos mundos que coexisten en una misma estructura técnica pero divergen en su esencia visual y narrativa.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🎭 La Dualidad: DÍA vs NOCHE
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El corazón de esta aplicación es su sistema de identidades conmutables. No es un "modo oscuro" tradicional, es un cambio total de arquitectura visual y contenido.
 
-## Expanding the ESLint configuration
+### ☀️ Modo DÍA (Diana Paola Agudelo)
+**Perfil:** Estudiante de Danza / Bailarina Profesional.
+- **Estética:** Limpia, minimalista, enfocada en la claridad y el movimiento orgánico.
+- **Contenido:** Bio profesional, carrusel de fotografías de procesos, y una colección de poesías ("Un gato solitario", "Camino oscuro", "Memoria") que exploran el tiempo y la existencia.
+- **Color:** Paleta clara, acentos azules (esperanza, cielo, océano).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🌙 Modo NOCHE (JASH.D)
+**Perfil:** Alter ego artístico / Sombra / Psique.
+- **Estética:** Experimental, visceral, inspirada en lo fragmentado y lo crudo.
+- **Contenido:** Manifesto artístico, carrusel de obras en video, citas de Hermann Hesse (*Demian*) y Banksy. Se enfoca en la "Batalla contra la Bestia" y la destrucción del mundo para nacer.
+- **Color:** Oscuro, contrastes altos, estética de "fragmentación".
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Stack Técnico (High-End)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Para lograr una experiencia tan fluida y emocional, usamos herramientas de vanguardia:
+
+- **Core:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite 7](https://vite.dev/).
+- **Animaciones:** [GSAP](https://gsap.com/) para secuencias de entrada y micro-interacciones.
+- **Smooth Scroll:** [Lenis](https://lenis.darkroom.engineering/) para una navegación suave como la seda.
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) con un sistema de variables dinámicas vía `data-mode`.
+- **Componentes UI:** [shadcn/ui](https://ui.shadcn.com/) (basado en Radix UI) para una accesibilidad impecable.
+- **Gestión de Estado:** Context API para la persistencia de la identidad (localStorage).
+
+---
+
+## 🏗️ Arquitectura y Estructura
+
+El proyecto está diseñado siguiendo principios de modularidad y limpieza:
+
+```text
+src/
+├── context/          # ModeContext: El cerebro que maneja la dualidad DÍA/NOCHE.
+├── sections/         # Componentes atómicos (Hero, About, Carrusel, etc.) extraídos para mantenibilidad.
+├── content/          # La "fuente de la verdad" para los textos y assets de cada modo.
+├── hooks/            # Hooks personalizados (useSmoothScroll, use-mobile).
+├── lib/              # Utilidades de configuración (Tailwind merge, etc.).
+└── components/ui/    # Componentes de UI altamente reutilizables.
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 🧠 El Sistema de Modos
+El switch Sol/Luna en la navegación no solo cambia colores; inyecta un atributo `data-mode` en el `<html>`. Esto permite que:
+1. El CSS cambie sus variables globales (colores, fuentes).
+2. Los componentes de React decidan qué contenido (poesías vs manifiestos) o assets (fotos vs videos) renderizar de forma condicional.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🛠️ Instalación y Desarrollo
+
+¿Querés correr esta locura en tu máquina? Dale así:
+
+1. **Cloná el repo:**
+   ```bash
+   git clone [url-del-repo]
+   ```
+
+2. **Instalá las dependencias:**
+   ```bash
+   npm install # o bun install si sos de los modernos
+   ```
+
+3. **Corré el servidor de desarrollo:**
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## 🎨 Filosofía del Proyecto
+
+Este portafolio aplica el concepto de **Screaming Architecture**: al ver las carpetas, sabés de qué trata el proyecto. Es un equilibrio entre la psicología, la danza y la música, reflejando que "quien quiera nacer, tiene que destruir un mundo".
+
+---
+**Desarrollado con pasión por [Diana Paola Agudelo / JASH.D] & IA.**
